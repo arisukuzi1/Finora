@@ -2,6 +2,7 @@ package com.finora.app.ui
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -12,13 +13,13 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.finora.app.res.Res
+import com.finora.app.res.logo
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.painterResource
 
 /** Logo scales and fades in, then the name rises. The spinner shows only if loading is slow. */
 @Composable
@@ -35,15 +36,15 @@ fun Splash(loading: Boolean) {
     }
     Box(Modifier.fillMaxSize().background(Palette.DeepForest), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(
-                Modifier.graphicsLayer {
+            Image(
+                painterResource(Res.drawable.logo),
+                contentDescription = null,
+                modifier = Modifier.graphicsLayer {
                     alpha = logo.value
                     scaleX = 0.82f + 0.18f * logo.value
                     scaleY = scaleX
-                }.size(96.dp).clip(RoundedCornerShape(28.dp))
-                    .background(Brush.linearGradient(listOf(Palette.Mint, Palette.Emerald))),
-                contentAlignment = Alignment.Center,
-            ) { Text("F", color = Palette.OffWhite, fontSize = 48.sp, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.headlineMedium) }
+                }.size(112.dp).clip(RoundedCornerShape(28.dp)),
+            )
             Text(
                 "Finora",
                 Modifier.padding(top = 18.dp).graphicsLayer {

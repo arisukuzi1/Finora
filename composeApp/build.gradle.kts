@@ -35,11 +35,11 @@ android {
     namespace = "com.finora.app"
     compileSdk = 35
     defaultConfig {
-        applicationId = "com.finora.app"
+        applicationId = "com.finora.money"
         minSdk = 24
         targetSdk = 35
-        versionCode = 100
-        versionName = "3.0.0"
+        versionCode = 101
+        versionName = "3.0.1"
     }
     // Release signing uses your own key when the env vars exist, otherwise the debug key.
     val keystore = System.getenv("FINORA_KEYSTORE")
